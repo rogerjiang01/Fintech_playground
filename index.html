@@ -449,6 +449,73 @@
                 font-weight: 700;
             }
 
+            /* ===== 大字版（網址加 ?large=1 才開啟；原網址不受影響） =====
+               ・手機：寫死 px 的字級乘上 --large-scale；Tailwind rem 單位由 JS 調整 html 字級一併放大
+               ・平板：沿用平板倍率再放大（見 JS 的 LARGE_TABLET_FACTOR） */
+            :root {
+                --large-scale: 1;
+            }
+            body.large-mode:not(.tablet-mode) .text-\[11px\] {
+                font-size: calc(11px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[11\.5px\] {
+                font-size: calc(11.5px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[12px\] {
+                font-size: calc(12px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[12\.5px\] {
+                font-size: calc(12.5px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[13px\] {
+                font-size: calc(13px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[13\.5px\] {
+                font-size: calc(13.5px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[14px\] {
+                font-size: calc(14px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[14\.5px\] {
+                font-size: calc(14.5px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[15px\] {
+                font-size: calc(15px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[15\.5px\] {
+                font-size: calc(15.5px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[16px\] {
+                font-size: calc(16px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[16\.5px\] {
+                font-size: calc(16.5px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .text-\[20px\] {
+                font-size: calc(20px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .sm\:text-\[14px\] {
+                font-size: calc(14px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .h-\[50px\] {
+                height: calc(50px * var(--large-scale));
+            }
+            body.large-mode:not(.tablet-mode) .option-card {
+                min-height: calc(44px * var(--large-scale));
+                padding: calc(9px * var(--large-scale)) calc(12px * var(--large-scale));
+            }
+
+            /* 首頁「開始挑戰」固定在可視範圍底部：
+               LINE 等 App 內建瀏覽器上下工具列很大、可視高度變小時，按鈕仍看得到，上方內容自行捲動 */
+            .start-cta-wrap {
+                position: sticky;
+                bottom: 0;
+                z-index: 5;
+                padding-top: 10px;
+                padding-bottom: env(safe-area-inset-bottom);
+                background: linear-gradient(to top, rgba(2, 6, 15, 0.96) 70%, rgba(2, 6, 15, 0));
+            }
+
             /* Interactive Option Cards (Bento + Glass Style) */
             .option-card {
                 position: relative;
@@ -781,7 +848,7 @@
                     </div>
 
                     <!-- Start CTA Button Section -->
-                    <div class="mt-4 mb-2 space-y-2 flex-shrink-0">
+                    <div class="start-cta-wrap mt-4 mb-2 space-y-2 flex-shrink-0">
                         <button onclick="startGame()" class="start-cta-btn w-full h-[50px] rounded-xl text-white font-bold text-[16.5px] tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/30 border border-cyan-300 cursor-pointer">
                             <span>開始挑戰</span>
                         </button>
@@ -965,6 +1032,12 @@
                                 <div class="text-[11px] text-orange-400/90 mt-0.5">兌換期貨限量好禮</div>
                             </a>
                         </div>
+
+                        <!-- 英文問卷：ENGLISH_SURVEY_URL 有填才顯示 -->
+                        <a id="englishSurveyLink" href="#" target="_blank" rel="noopener noreferrer" lang="en" class="hidden glass-card-subtle rounded-xl px-3 py-2.5 border border-orange-500/40 flex items-center justify-between gap-2 hover:border-orange-500/70 hover:bg-orange-950/20 transition-all duration-200 cursor-pointer active:scale-[0.98]">
+                            <span class="text-[13.5px] font-bold text-white">English Survey</span>
+                            <span class="text-[12.5px] font-bold text-orange-300">Fill in the booth survey ➔</span>
+                        </a>
 
                         <!-- Restart Button -->
                         <div class="mt-3 mb-1">
@@ -1288,6 +1361,14 @@
                  （iPad 直式約 1.25–1.4、橫式約 1.1）
                ・TABLET_SCALE_MAX：倍率上限，可自行調整
                ・首頁若放大後需要捲動，會自動逐步調小倍率，確保首頁一屏放得下 */
+            /* 大字版：網址加 ?large=1 開啟（原網址不受影響）
+               ・LARGE_PHONE_SCALE：手機放大倍率
+               ・LARGE_TABLET_FACTOR：平板在原本倍率上再乘的倍數 */
+            const LARGE_MODE = /^(1|true|yes)$/i.test(new URLSearchParams(window.location.search).get("large") || "");
+            const LARGE_PHONE_SCALE = 1.2;
+            const LARGE_TABLET_FACTOR = 1.15;
+            /* 英文問卷網址：填上後結算頁才會出現「English Survey」按鈕 */
+            const ENGLISH_SURVEY_URL = "";
             const TABLET_SCALE_MAX = 1.4;
             const TABLET_REF_WIDTH = 640;
             const TABLET_REF_HEIGHT = 745;
@@ -1300,6 +1381,11 @@
                 if (!document.body.classList.contains("tablet-mode")) return;
                 let scale = Math.min(window.innerWidth / TABLET_REF_WIDTH, window.innerHeight / TABLET_REF_HEIGHT);
                 scale = Math.max(1, Math.min(TABLET_SCALE_MAX, scale));
+                if (LARGE_MODE) {
+                    // 大字版：不為了首頁一屏放得下而縮小（開始按鈕已固定在底部，其餘內容可捲動）
+                    setTabletScale(scale * LARGE_TABLET_FACTOR);
+                    return;
+                }
                 setTabletScale(scale);
                 // 首頁一屏放得下：有溢出就每次調小 0.02
                 const intro = document.getElementById("view-intro");
@@ -1313,12 +1399,18 @@
             function applyTabletMode() {
                 const tablet = isTouchTablet();
                 document.body.classList.toggle("tablet-mode", tablet);
+                document.body.classList.toggle("large-mode", LARGE_MODE);
                 if (tablet) {
                     document.body.classList.remove("mockup-mode");
                     fitTabletScale();
                 } else {
                     document.documentElement.style.removeProperty("--tablet-scale");
-                    document.documentElement.style.fontSize = "";
+                    if (LARGE_MODE) {
+                        document.documentElement.style.setProperty("--large-scale", String(LARGE_PHONE_SCALE));
+                        document.documentElement.style.fontSize = 16 * LARGE_PHONE_SCALE + "px";
+                    } else {
+                        document.documentElement.style.fontSize = "";
+                    }
                 }
                 return tablet;
             }
@@ -1330,6 +1422,13 @@
                 if (document.body.classList.contains("mockup-mode")) return; // 電腦外框模式不受影響
                 applyTabletMode();
             });
+
+            (function initEnglishSurvey() {
+                const link = document.getElementById("englishSurveyLink");
+                if (!link || !ENGLISH_SURVEY_URL) return;
+                link.href = ENGLISH_SURVEY_URL;
+                link.classList.remove("hidden");
+            })();
 
             function toggleFrame() {
                 document.body.classList.toggle("mockup-mode");
