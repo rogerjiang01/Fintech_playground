@@ -514,6 +514,10 @@
                     display: none;
                 }
             }
+            /* 手機大字版：題目圖片縮矮，讓選項早一點出現在畫面裡 */
+            body.large-mode:not(.tablet-mode) #qImgFrame {
+                height: 110px !important;
+            }
             body.large-mode:not(.tablet-mode) .expo-badge {
                 display: none;
             }
