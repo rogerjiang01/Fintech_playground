@@ -508,18 +508,13 @@
 
             /* 首頁「開始挑戰」固定在可視範圍底部：
                LINE 等 App 內建瀏覽器上下工具列很大、可視高度變小時，按鈕仍看得到，上方內容自行捲動 */
-            /* 右上角展覽標籤：小螢幕或手機大字版時隱藏，讓出位置給「大字」按鈕 */
-            @media (max-width: 400px) {
-                .expo-badge {
-                    display: none;
-                }
+            /* 右上角展覽標籤：手機（非平板）一律隱藏，讓出位置給「大字」按鈕，避免標題折行 */
+            body:not(.tablet-mode) .expo-badge {
+                display: none;
             }
             /* 手機大字版：題目圖片縮矮，讓選項早一點出現在畫面裡 */
             body.large-mode:not(.tablet-mode) #qImgFrame {
                 height: 110px !important;
-            }
-            body.large-mode:not(.tablet-mode) .expo-badge {
-                display: none;
             }
             .large-toggle {
                 background: rgba(8, 27, 51, 0.8);
@@ -740,7 +735,7 @@
                         <img src="iTRADER_logo.svg" alt="iTRADER 交易達人" class="w-full h-full object-contain" onerror="this.src = 'https://via.placeholder.com/24?text=iT'" />
                     </div>
                     <div>
-                        <div class="text-[14px] font-bold tracking-tight text-white flex items-center gap-1.5 leading-none">
+                        <div class="text-[14px] font-bold tracking-tight text-white flex items-center gap-1.5 leading-none whitespace-nowrap">
                             <span>元大期貨</span>
                             <span class="text-cyan-400 font-hud text-[12px] font-black tracking-wider">iTRADER</span>
                         </div>
