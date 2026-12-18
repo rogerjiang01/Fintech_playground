@@ -449,64 +449,85 @@
                 font-weight: 700;
             }
 
-            /* ===== 大字版（網址加 ?large=1 才開啟；原網址不受影響） =====
-               ・手機：寫死 px 的字級乘上 --large-scale；Tailwind rem 單位由 JS 調整 html 字級一併放大
-               ・平板：沿用平板倍率再放大（見 JS 的 LARGE_TABLET_FACTOR） */
+            /* ===== 手機字級（一般版 1.2 倍、大字版 1.5 倍，見 JS 的 PHONE_TEXT_SCALE／LARGE_TEXT_SCALE） =====
+               ・手機：寫死 px 的字級乘上 --text-scale；Tailwind rem 單位由 JS 調整 html 字級一併放大
+               ・平板：沿用平板倍率，大字版再乘 LARGE_TABLET_FACTOR
+               ・畫面右上角「大字」按鈕切換；網址加 ?large=1 則一打開就是大字版 */
             :root {
-                --large-scale: 1;
+                --text-scale: 1;
             }
-            body.large-mode:not(.tablet-mode) .text-\[11px\] {
-                font-size: calc(11px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[11px\] {
+                font-size: calc(11px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[11\.5px\] {
-                font-size: calc(11.5px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[11\.5px\] {
+                font-size: calc(11.5px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[12px\] {
-                font-size: calc(12px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[12px\] {
+                font-size: calc(12px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[12\.5px\] {
-                font-size: calc(12.5px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[12\.5px\] {
+                font-size: calc(12.5px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[13px\] {
-                font-size: calc(13px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[13px\] {
+                font-size: calc(13px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[13\.5px\] {
-                font-size: calc(13.5px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[13\.5px\] {
+                font-size: calc(13.5px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[14px\] {
-                font-size: calc(14px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[14px\] {
+                font-size: calc(14px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[14\.5px\] {
-                font-size: calc(14.5px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[14\.5px\] {
+                font-size: calc(14.5px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[15px\] {
-                font-size: calc(15px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[15px\] {
+                font-size: calc(15px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[15\.5px\] {
-                font-size: calc(15.5px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[15\.5px\] {
+                font-size: calc(15.5px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[16px\] {
-                font-size: calc(16px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[16px\] {
+                font-size: calc(16px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[16\.5px\] {
-                font-size: calc(16.5px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[16\.5px\] {
+                font-size: calc(16.5px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .text-\[20px\] {
-                font-size: calc(20px * var(--large-scale));
+            body:not(.tablet-mode) .text-\[20px\] {
+                font-size: calc(20px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .sm\:text-\[14px\] {
-                font-size: calc(14px * var(--large-scale));
+            body:not(.tablet-mode) .sm\:text-\[14px\] {
+                font-size: calc(14px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .h-\[50px\] {
-                height: calc(50px * var(--large-scale));
+            body:not(.tablet-mode) .h-\[50px\] {
+                height: calc(50px * var(--text-scale));
             }
-            body.large-mode:not(.tablet-mode) .option-card {
-                min-height: calc(44px * var(--large-scale));
-                padding: calc(9px * var(--large-scale)) calc(12px * var(--large-scale));
+            body:not(.tablet-mode) .option-card {
+                min-height: calc(44px * var(--text-scale));
+                padding: calc(9px * var(--text-scale)) calc(12px * var(--text-scale));
             }
 
             /* 首頁「開始挑戰」固定在可視範圍底部：
                LINE 等 App 內建瀏覽器上下工具列很大、可視高度變小時，按鈕仍看得到，上方內容自行捲動 */
+            /* 右上角展覽標籤：小螢幕或手機大字版時隱藏，讓出位置給「大字」按鈕 */
+            @media (max-width: 400px) {
+                .expo-badge {
+                    display: none;
+                }
+            }
+            body.large-mode:not(.tablet-mode) .expo-badge {
+                display: none;
+            }
+            .large-toggle {
+                background: rgba(8, 27, 51, 0.8);
+                border: 1px solid rgba(0, 229, 255, 0.5);
+                color: #67e8f9;
+            }
+            .large-toggle[aria-pressed="true"] {
+                background: #f97316;
+                border-color: #fdba74;
+                color: #ffffff;
+            }
+
             .start-cta-wrap {
                 position: sticky;
                 bottom: 0;
@@ -724,7 +745,8 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-orange-500/20 border border-orange-500/40 text-[11.5px] font-bold text-orange-400">2026 金融科技展</span>
+                    <button id="btnLargeText" type="button" onclick="toggleLargeText()" aria-pressed="false" class="large-toggle px-2.5 py-1 rounded-lg text-[13px] font-bold leading-none whitespace-nowrap cursor-pointer">大字</button>
+                    <span class="expo-badge px-2 py-0.5 rounded bg-orange-500/20 border border-orange-500/40 text-[11.5px] font-bold text-orange-400">2026 金融科技展</span>
                 </div>
             </header>
 
@@ -1361,12 +1383,15 @@
                  （iPad 直式約 1.25–1.4、橫式約 1.1）
                ・TABLET_SCALE_MAX：倍率上限，可自行調整
                ・首頁若放大後需要捲動，會自動逐步調小倍率，確保首頁一屏放得下 */
-            /* 大字版：網址加 ?large=1 開啟（原網址不受影響）
-               ・LARGE_PHONE_SCALE：手機放大倍率
-               ・LARGE_TABLET_FACTOR：平板在原本倍率上再乘的倍數 */
-            const LARGE_MODE = /^(1|true|yes)$/i.test(new URLSearchParams(window.location.search).get("large") || "");
-            const LARGE_PHONE_SCALE = 1.2;
-            const LARGE_TABLET_FACTOR = 1.15;
+            /* 字級
+               ・PHONE_TEXT_SCALE：手機一般版倍率（相對原設計）
+               ・LARGE_TEXT_SCALE：手機大字版倍率
+               ・LARGE_TABLET_FACTOR：平板大字版在原本平板倍率上再乘的倍數
+               ・右上角「大字」按鈕切換；網址加 ?large=1 則一打開就是大字版 */
+            let LARGE_MODE = /^(1|true|yes)$/i.test(new URLSearchParams(window.location.search).get("large") || "");
+            const PHONE_TEXT_SCALE = 1.2;
+            const LARGE_TEXT_SCALE = 1.5;
+            const LARGE_TABLET_FACTOR = 1.25;
             /* 英文問卷網址：填上後結算頁才會出現「English Survey」按鈕 */
             const ENGLISH_SURVEY_URL = "";
             const TABLET_SCALE_MAX = 1.4;
@@ -1400,17 +1425,16 @@
                 const tablet = isTouchTablet();
                 document.body.classList.toggle("tablet-mode", tablet);
                 document.body.classList.toggle("large-mode", LARGE_MODE);
+                const largeBtn = document.getElementById("btnLargeText");
+                if (largeBtn) largeBtn.setAttribute("aria-pressed", String(LARGE_MODE));
                 if (tablet) {
                     document.body.classList.remove("mockup-mode");
                     fitTabletScale();
                 } else {
                     document.documentElement.style.removeProperty("--tablet-scale");
-                    if (LARGE_MODE) {
-                        document.documentElement.style.setProperty("--large-scale", String(LARGE_PHONE_SCALE));
-                        document.documentElement.style.fontSize = 16 * LARGE_PHONE_SCALE + "px";
-                    } else {
-                        document.documentElement.style.fontSize = "";
-                    }
+                    const textScale = LARGE_MODE ? LARGE_TEXT_SCALE : PHONE_TEXT_SCALE;
+                    document.documentElement.style.setProperty("--text-scale", String(textScale));
+                    document.documentElement.style.fontSize = 16 * textScale + "px";
                 }
                 return tablet;
             }
@@ -1422,6 +1446,18 @@
                 if (document.body.classList.contains("mockup-mode")) return; // 電腦外框模式不受影響
                 applyTabletMode();
             });
+
+            // 右上角「大字」按鈕：在一般版與大字版之間切換，並把狀態寫進網址（重新整理後保持）
+            function toggleLargeText() {
+                LARGE_MODE = !LARGE_MODE;
+                try {
+                    const url = new URL(window.location.href);
+                    if (LARGE_MODE) url.searchParams.set("large", "1");
+                    else url.searchParams.delete("large");
+                    history.replaceState(history.state, "", url);
+                } catch (e) {}
+                applyTabletMode();
+            }
 
             (function initEnglishSurvey() {
                 const link = document.getElementById("englishSurveyLink");
